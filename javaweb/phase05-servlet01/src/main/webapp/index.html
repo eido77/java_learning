@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  </head>
+  <body>
+    <!--
+     userServlet 是相对路径（开头没有 /），浏览器会把它接在当前页面所在目录后面。
+     url-pattern 开头必须有 /，而作为相对路径的 action 不写开头的 /。
+   -->
+    <form method="get" action="userServlet">
+      用户名：<input type="text" name="username"/>
+      <br>
+      <input type="submit" value="校验">
+    </form>
+  </body>
+</html>

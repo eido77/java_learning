@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+  <!--
+    配置Servlet类，并起一个别名
+      servlet-name 用于关联请求的映射路径
+      servlet-class 告诉Tomcat对应的要实例化的Servlet类
+  -->
+  <!--
+    web.xml 要完成的事是"请求路径 → Servlet 类"的对应。Tomcat 收到请求后这样查找：
+      请求路径（如 /userServlet）→ 在 servlet-mapping 中匹配 url-pattern → 得到 servlet-name
+      → 在 servlet 中找同名的配置 → 得到 servlet-class → 创建该类的对象，调用它的 service 方法。
+    所以 servlet 和 servlet-mapping 必须成对出现，通过 servlet-name 连起来。
+
+    1. servlet 标签：注册一个 Servlet，告诉 Tomcat "有这样一个 Servlet 类"。
+      - servlet-name：Servlet 的别名，只在 web.xml 内部使用，用来和 servlet-mapping 对上号。
+      - servlet-class：Servlet 类的全限定名（包名 + 类名），Tomcat 据此用反射（根据类名字符串创建对象的机制）创建对象。
+        要与 Java 文件的 package 和类名完全一致（这里是 com.example.servlet.UserServlet），写错会报 ClassNotFoundException。
+    2. servlet-mapping 标签：声明"哪个请求路径交给哪个 Servlet 处理"。
+      - servlet-name：必须与 servlet 标签里的 servlet-name 完全一致（区分大小写），指明路径交给谁。
+      - url-pattern：请求路径，相对于项目上下文路径。这里的 /userServlet 对应 HTML 中 action="userServlet" 的请求。
+        写法要点：必须以 / 开头（或用以 *. 开头的扩展名写法，如 *.do）；
+        同一路径不能被两个 Servlet 重复映射，否则启动报错；
+        一个 servlet-mapping 里可以写多个 url-pattern，让多个路径都进入同一个 Servlet。
+  -->
+  <servlet>
+    <servlet-name>userServlet</servlet-name>
+    <servlet-class>com.example.servlet.UserServlet</servlet-class>
+  </servlet>
+  
+  <servlet-mapping>
+    <servlet-name>userServlet</servlet-name>
+    <url-pattern>/userServlet</url-pattern>
+  </servlet-mapping>
+</web-app>

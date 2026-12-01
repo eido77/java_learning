@@ -34,3 +34,31 @@
 > 请求响应与HttpServletRequest和HttpServletResponse之间的对应关系
 
 ![1681699577344](images/1681699577344.png)
+
+# 二 Servlet开发流程
+
+## 2.1 目标
+
+> 校验注册时,用户名是否被占用. 通过客户端向一个Servlet发送请求,携带username,如果用户名是'atguigu',则向客户端响应 NO,如果是其他,响应YES
+
+## 2.2 开发过程
+
+> 步骤1 开发一个web类型的module
+
+> 步骤2 开发一个UserServlet
+> 
+> 示例代码：[UserServlet.java](../phase05-servlet01/src/main/java/com/example/servlet/UserServlet.java)
+
+> 步骤3 在web.xml为UseServlet配置请求的映射路径
+> 
+> 示例代码：[web.xml](../phase05-servlet01/src/main/webapp/WEB-INF/web.xml)
+
+> 步骤4 开发一个form表单,向servlet发送一个get请求并携带username参数
+> 
+> 示例代码：[index.html](../phase05-servlet01/src/main/webapp/index.html)
+
+<img src="images/1681547333799.png" alt="1681547333799"  />
+
+> 映射关系图
+
+![1681550398774](images/1681550398774.png)
