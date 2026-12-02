@@ -35,4 +35,52 @@
     <servlet-name>userServlet</servlet-name>
     <url-pattern>/userServlet</url-pattern>
   </servlet-mapping>
+
+  <!--
+    一个servlet-name可以同时对应多个url-pattern
+    一个servlet标签可以同时对应多个servlet-mapping标签
+
+    url-pattern 写法
+      1.精确匹配
+        /servlet1
+      2.模糊匹配
+        * 作为通配符，*在哪里，哪里就是模糊的
+        /         匹配全部，不包含jsp文件（默认匹配），只处理其他规则都匹配不上的请求
+        /*        匹配全部，包含jsp文件
+        /a/*      匹配前缀，后缀模糊
+        *.action  匹配后缀，前缀模糊
+
+    * 只有两种固定写法才有通配含义：
+       /xxx/*   路径前缀匹配（* 只能放在结尾，前面是 /）
+       *.ext    扩展名匹配（* 只能放在开头，后面紧跟 .）
+       其他位置的 * 没有通配含义（如 /a*b 只会被当成普通字符串）；
+       把两种混着写（如 /*.do）是非法写法，Tomcat 会报 Invalid <url-pattern> 错误。
+  -->
+  <!--
+    @WebServlet 注解 ↔ web.xml 对照
+      servlet-name       ↔  name（不写则默认类全名）
+      servlet-class      ↔  被 @WebServlet 标注的那个类
+      url-pattern        ↔  urlPatterns / value
+      load-on-startup    ↔  loadOnStartup
+      init-param         ↔  initParams
+      async-supported    ↔  asyncSupported
+ -->
+  <servlet>
+    <servlet-name>servlet1</servlet-name>
+    <servlet-class>com.example.servlet.Servlet1</servlet-class>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>servlet1</servlet-name>
+    <url-pattern>/s1</url-pattern>
+    <!--
+      映射 "/"：优先级最低，aaa.jsp 会先匹配到优先级更高的 *.jsp，仍由 JspServlet 处理，页面正常显示。
+        Servlet 会取代 DefaultServlet，.html、.css、.js、图片等静态资源也会进 Servlet。
+      映射 "/*"：属于路径前缀匹配，优先级高于 *.jsp，aaa.jsp 的请求被 Servlet 抢走，JspServlet 没有机会处理；
+        而 service 里只打印、没有向 resp 写内容，所以浏览器是空白页，这就是"包含 jsp"。
+        精确匹配优先级最高，所以此时 /userServlet 这类精确路径仍然进各自的 Servlet。
+   -->
+<!--    <url-pattern>/</url-pattern>-->
+<!--    <url-pattern>/*</url-pattern>-->
+  </servlet-mapping>
 </web-app>

@@ -46,15 +46,15 @@
 > 步骤1 开发一个web类型的module
 
 > 步骤2 开发一个UserServlet
-> 
+>
 > 示例代码：[UserServlet.java](../phase05-servlet01/src/main/java/com/example/servlet/UserServlet.java)
 
 > 步骤3 在web.xml为UseServlet配置请求的映射路径
-> 
+>
 > 示例代码：[web.xml](../phase05-servlet01/src/main/webapp/WEB-INF/web.xml)
 
 > 步骤4 开发一个form表单,向servlet发送一个get请求并携带username参数
-> 
+>
 > 示例代码：[index.html](../phase05-servlet01/src/main/webapp/index.html)
 
 <img src="images/1681547333799.png" alt="1681547333799"  />
@@ -62,3 +62,13 @@
 > 映射关系图
 
 ![1681550398774](images/1681550398774.png)
+
+# 三 Servlet注解方式配置
+
+## 3.1 @WebServlet注解源码
+
+## 3.2 @WebServlet注解使用
+
+> 示例代码：[web.xml](../phase05-servlet01/src/main/webapp/WEB-INF/web.xml)
+> 
+> 示例代码：[Servlet1.java](../phase05-servlet01/src/main/java/com/example/servlet/Servlet1.java)
