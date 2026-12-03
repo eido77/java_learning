@@ -70,5 +70,39 @@
 ## 3.2 @WebServlet注解使用
 
 > 示例代码：[web.xml](../phase05-servlet01/src/main/webapp/WEB-INF/web.xml)
-> 
+>
 > 示例代码：[Servlet1.java](../phase05-servlet01/src/main/java/com/example/servlet/Servlet1.java)
+
+# 四 Servlet生命周期
+
+## 4.1 生命周期简介
+
+> 什么是Servlet的生命周期
+
+- 应用程序中的对象不仅在空间上有层次结构的关系，在时间上也会因为处于程序运行过程中的不同阶段而表现出不同状态和不同行为——这就是对象的生命周期。
+- 简单的叙述生命周期，就是对象在容器中从开始创建到销毁的过程。
+
+> Servlet容器
+
++ Servlet对象是Servlet容器创建的，生命周期方法都是由容器(目前我们使用的是Tomcat)调用的。这一点和我们之前所编写的代码有很大不同。在今后的学习中我们会看到，越来越多的对象交给容器或框架来创建，越来越多的方法由容器或框架来调用，开发人员要尽可能多的将精力放在业务逻辑的实现上。
+
+> Servlet主要的生命周期执行特点
+
+| 生命周期 | 对应方法                                                     | 执行时机        | 执行次数 |
+|------|----------------------------------------------------------|-------------|------|
+| 构造对象 | 构造器                                                      | 第一次请求或者容器启动 | 1    |
+| 初始化  | init()                                                   | 构造完毕后       | 1    |
+| 处理服务 | service(HttpServletRequest req,HttpServletResponse resp) | 每次请求        | 多次   |
+| 销毁   | destory()                                                | 容器关闭        | 1    |
+
+## 4.2 生命周期测试
+
+> 示例代码：[ServletLifeCycle.java](../phase05-servlet01/src/main/java/com/example/servlet/ServletLifeCycle.java)
+
+## 4.3 生命周期总结
+
+1. 通过生命周期测试我们发现Servlet对象在容器中是单例的
+2. 容器是可以处理并发的用户请求的,每个请求在容器中都会开启一个线程
+3. 多个线程可能会使用相同的Servlet对象,所以在Servlet中,我们不要轻易定义一些容易经常发生修改的成员变量
+4. load-on-startup中定义的正整数表示实例化顺序,如果数字重复了,容器会自行解决实例化顺序问题,但是应该避免重复
+5. Tomcat容器中,已经定义了一些随系统启动实例化的servlet,我们自定义的servlet的load-on-startup尽量不要占用数字1-5
