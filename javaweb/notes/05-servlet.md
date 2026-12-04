@@ -106,3 +106,102 @@
 3. 多个线程可能会使用相同的Servlet对象,所以在Servlet中,我们不要轻易定义一些容易经常发生修改的成员变量
 4. load-on-startup中定义的正整数表示实例化顺序,如果数字重复了,容器会自行解决实例化顺序问题,但是应该避免重复
 5. Tomcat容器中,已经定义了一些随系统启动实例化的servlet,我们自定义的servlet的load-on-startup尽量不要占用数字1-5
+
+# 五 Servlet继承结构
+
+## 5.1 Servlet 接口
+
+> 接口及方法说明
+
++ Servlet 规范接口,所有的Servlet必须实现
+    + public void init(ServletConfig config) throws ServletException;
+        + 初始化方法,容器在构造servlet对象后,自动调用的方法,容器负责实例化一个ServletConfig对象,并在调用该方法时传入
+        + ServletConfig对象可以为Servlet 提供初始化参数
+    + public ServletConfig getServletConfig();
+        + 获取ServletConfig对象的方法,后续可以通过该对象获取Servlet初始化参数
+    + public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException;
+        + 处理请求并做出响应的服务方法,每次请求产生时由容器调用
+        + 容器创建一个ServletRequest对象和ServletResponse对象,容器在调用service方法时,传入这两个对象
+    + public String getServletInfo();
+        + 获取ServletInfo信息的方法
+    + public void destroy();
+        + Servlet实例在销毁之前调用的方法
+
+## 5.2 GenericServlet 抽象类
+
+> 源码解释
+
++ GenericServlet 抽象类是对Servlet接口一些固定功能的粗糙实现,以及对service方法的再次抽象声明,并定义了一些其他相关功能方法
+    + private transient ServletConfig config;
+        + 初始化配置对象作为属性
+    + public GenericServlet() { }
+        + 构造器,为了满足继承而准备
+    + public void destroy() { }
+        + 将抽象方法重写为普通方法，在方法内部没有任何的实现代码
+        + 销毁方法的平庸实现
+    + public String getInitParameter(String name)
+        + 获取初始参数的快捷方法
+    + public Enumeration<String> getInitParameterNames()
+        + 返回所有初始化参数名的方法
+    + public ServletConfig getServletConfig()
+        + 获取初始Servlet初始配置对象ServletConfig的方法
+    + public ServletContext getServletContext()
+        + 获取上下文对象ServletContext的方法
+    + public String getServletInfo()
+        + 获取Servlet信息的平庸实现
+    + public void init(ServletConfig config) throws ServletException()
+        + 初始化方法的实现,并在此调用了init的重载方法
+        + Tomcat在调用init方法时，会读取配置信息进入一个ServletConfig对象，并将该对象传入init方法
+    + public void init() throws ServletException
+        + 重载init方法,为了让自己定义初始化功能的方法
+    + public void log(String msg)
+    + public void log(String message, Throwable t)
+        + 打印日志的方法及重载
+    + public abstract void service(ServletRequest req, ServletResponse res) throws ServletException, IOException;
+        + 服务方法再次声明
+    + public String getServletName()
+        + 获取ServletName的方法
+
+## 5.3 HttpServlet 抽象类
+
+> 源码解释
+
++ abstract class HttpServlet extends GenericServlet HttpServlet抽象类,除了基本的实现以外,增加了更多的基础功能
+    + private static final String METHOD_DELETE = "DELETE";
+    + private static final String METHOD_HEAD = "HEAD";
+    + private static final String METHOD_GET = "GET";
+    + private static final String METHOD_OPTIONS = "OPTIONS";
+    + private static final String METHOD_POST = "POST";
+    + private static final String METHOD_PUT = "PUT";
+    + private static final String METHOD_TRACE = "TRACE";
+        + 上述属性用于定义常见请求方式名常量值
+    + public HttpServlet() {}
+        + 构造器,用于处理继承
+    + public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException
+        + 对服务方法的实现
+        + 在该方法中,将请求和响应对象转换成对应HTTP协议的HttpServletRequest HttpServletResponse对象
+        + 调用重载的service方法
+    + public void service(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException
+        + 重载的service方法,被重写的service方法所调用
+        + 在该方法中,通过请求方式判断,调用具体的do***方法完成请求的处理
+    + protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
+    + protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
+    + protected void doHead(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
+    + protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
+    + protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
+    + protected void doOptions(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
+    + protected void doTrace(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException
+        + 对应不同请求方式的处理方法
+        + 除了doOptions和doTrace方法,其他的do*** 方法都在故意响应错误信息
+
+## 5.4 自定义Servlet
+
+> 继承关系图解
+
+![1682299663047](images/1682299663047.png)
+
++ 自定义Servlet中,必须要对处理请求的方法进行重写
+    + 要么重写service方法
+    + 要么重写doGet/doPost方法（推荐）
+        + service方法可能做了一些处理，如果直接重写service，父类中service方法处理的功能失效
+        + 如果doGet和doPost方法中代码都一样，可以让一个方法直接调用另一个方法【this.doXxx()】
