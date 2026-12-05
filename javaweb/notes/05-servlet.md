@@ -205,3 +205,39 @@
     + 要么重写doGet/doPost方法（推荐）
         + service方法可能做了一些处理，如果直接重写service，父类中service方法处理的功能失效
         + 如果doGet和doPost方法中代码都一样，可以让一个方法直接调用另一个方法【this.doXxx()】
+
+# 六 ServletConfig和ServletContext
+
+## 6.1  ServletConfig的使用
+
+> ServletConfig是什么
+
++ 为Servlet提供初始配置参数的一种对象,每个Servlet都有自己独立唯一的ServletConfig对象
++ 容器会为每个Servlet实例化一个ServletConfig对象,并通过Servlet生命周期的init方法传入给Servlet作为属性
+
+<img src="images/1682302307081.png" alt="1682302307081"  />
+
+> ServletConfig是一个接口,定义了如下API
+
+| 方法名                     | 作用                                                        |
+|-------------------------|-----------------------------------------------------------|
+| getServletName()        | 获取\<servlet-name>HelloServlet\</servlet-name>定义的Servlet名称 |
+| getServletContext()     | 获取ServletContext对象                                        |
+| getInitParameter()      | 获取配置Servlet时设置的『初始化参数』，根据名字获取值                            |
+| getInitParameterNames() | 获取所有初始化参数名组成的Enumeration对象                                |
+
+## 6.2 ServletContext的使用
+
+> ServletContext是什么
+
++ ServletContext对象有称呼为上下文对象,或者叫应用域对象(后面统一讲解域对象)
++ 容器会为每个app创建一个独立的唯一的ServletContext对象
++ ServletContext对象为所有的Servlet所共享
++ ServletContext可以为所有的Servlet提供初始配置参数
+
+![1682303205351](images/1682303205351.png)
+
+相关配置与代码：
+
+- [Servlet1.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet1.java)
+- [web.xml](../phase05-servletConfig-servletContext/src/main/webapp/WEB-INF/web.xml)

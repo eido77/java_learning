@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+  <servlet>
+    <servlet-name>servlet1</servlet-name>
+    <servlet-class>com.example.servlet.Servlet1</servlet-class>
+    <!-- 配置servlet的初始参数 -->
+    <init-param>
+      <param-name>keyA</param-name>
+      <param-value>valueA</param-value>
+    </init-param>
+    <init-param>
+      <param-name>keyB</param-name>
+      <param-value>valueB</param-value>
+    </init-param>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>servlet1</servlet-name>
+    <url-pattern>/servlet1</url-pattern>
+  </servlet-mapping>
+
+  <!--
+    context-param 直接写在 web-app 根标签下，属于整个 Web 应用，不放在任何 servlet 标签里，
+    但配置本身不会自己产生效果：必须有运行在容器里的代码（Servlet、过滤器、监听器、JSP 等）
+    通过 ServletContext 的 getInitParameter 去读取才有用，比如本例 Servlet1 里的读取。
+    值一律是 String，需要数字等类型要自己转换。
+    param-name：参数名（键），代码里用它来取值，如 getInitParameter("encoding")。
+    param-value：参数值，如 UTF-8。
+    把“整个项目共用的配置”（字符编码、文件路径、框架配置文件位置等）集中放在配置文件里，不写死在代码中。
+  -->
+  <context-param>
+    <param-name>encoding</param-name>
+    <param-value>UTF-8</param-value>
+  </context-param>
+
+  <context-param>
+    <param-name>username</param-name>
+    <param-value>zhangsan</param-value>
+  </context-param>
+</web-app>
