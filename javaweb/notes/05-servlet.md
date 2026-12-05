@@ -241,3 +241,18 @@
 
 - [Servlet1.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet1.java)
 - [web.xml](../phase05-servletConfig-servletContext/src/main/webapp/WEB-INF/web.xml)
+
+## 6.3 ServletContext其他重要API
+
+> 获取资源的真实路径
+
++ 例如我们的目标是需要获取项目中某个静态资源的路径，不是工程目录中的路径，而是**部署目录中的路径
+  **；我们如果直接拷贝其在我们电脑中的完整路径的话其实是有问题的，因为如果该项目以后部署到公司服务器上的话，路径肯定是会发生改变的，所以我们需要使用代码动态获取资源的真实路径. 只要使用了servletContext动态获取资源的真实路径，
+  **那么无论项目的部署路径发生什么变化，都会动态获取项目运行时候的实际路径**，所以就不会发生由于写死真实路径而导致项目部署位置改变引发的路径错误问题
+
+> 获取项目的上下文路径
+
++ 项目的部署名称,也叫项目的上下文路径,在部署进入tomcat时所使用的路径,该路径是可能发生变化的,通过该API动态获取项目真实的上下文路径,可以
+  **帮助我们解决一些后端页面渲染技术或者请求转发和响应重定向中的路径问题**
+
+示例代码：[Servlet2.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet2.java)
