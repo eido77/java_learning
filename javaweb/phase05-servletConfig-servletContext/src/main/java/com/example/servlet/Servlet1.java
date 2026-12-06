@@ -89,5 +89,36 @@ public class Servlet1 extends HttpServlet {
             String pname = parameterNames.nextElement();
             System.out.println(pname + " = " + servletContext1.getInitParameter(pname));
         }
+
+        // 域对象的相关API
+        /*
+         * 放在 ServletContext 对象里（内部类似一个 Map：key 对应 value）。
+         * 这个对象由 Tomcat 等容器创建，数据保存在服务器内存中，不是放在某个 Servlet 里。
+         * 同一个 Web 应用里所有 Servlet 拿到的是同一个 ServletContext 对象，读的是同一份数据。
+         */
+        /*
+         * 签名：void setAttribute(String name, Object object)。
+         * 把一对数据（名字 → 值）存进域。key 不存在就新增；key 已存在就用新值覆盖旧值。
+         * 参数：name 是数据的名字，之后靠它来取、来删；
+         *      object 是要存的数据本身。
+         */
+        servletContext1.setAttribute("ka", "va");
+        servletContext1.setAttribute("ka", "vaa");
+
+        /*
+         * 签名：Object getAttribute(String name)。
+         * 按名字从域里取出之前 setAttribute 存入的数据；key 不存在时返回 null，不抛异常。
+         * name 是要查找的 key，区分大小写。
+         */
+        Object ka = servletContext1.getAttribute("ka");
+
+        /*
+         * 签名：void removeAttribute(String name)。
+         * 按名字把这一对数据（key 和 value）从域里整个删掉。
+         * key 不存在时什么也不发生，不会报错。
+         * name 是要删除的 key。
+         * 把数据从域里移除，不会销毁对象本身；如果别处还有变量引用着这个对象，对象仍然存在。
+         */
+        servletContext1.removeAttribute("ka");
     }
 }
