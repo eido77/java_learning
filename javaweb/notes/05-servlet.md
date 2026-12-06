@@ -271,3 +271,61 @@
 | void removeAttribute(String key);           | 移除域中的数据    |
 
 示例代码：[Servlet1.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet1.java)
+
+# 七 HttpServletRequest
+
+## 7.1 HttpServletRequest简介
+
+> HttpServletRequest是什么
+
++ HttpServletRequest是一个接口,其父接口是ServletRequest
++ HttpServletRequest是Tomcat将请求报文转换封装而来的对象,在Tomcat调用service方法时传入
++ HttpServletRequest代表客户端发来的请求,所有请求中的信息都可以通过该对象获得
+
+![1681699577344](images/1681699577344.png)
+
+## 7.2 HttpServletRequest常见API
+
+> HttpServletRequest怎么用
+
++ 获取请求行信息相关(方式,请求的url,协议及版本)
+
+| API                           | 功能解释            |
+|-------------------------------|-----------------|
+| StringBuffer getRequestURL(); | 获取客户端请求的url     |
+| String getRequestURI();       | 获取客户端请求项目中的具体资源 |
+| int getServerPort();          | 获取客户端发送请求时的端口   |
+| int getLocalPort();           | 获取本应用在所在容器的端口   |
+| int getRemotePort();          | 获取客户端程序的端口      |
+| String getScheme();           | 获取请求协议          |
+| String getProtocol();         | 获取请求协议及版本号      |
+| String getMethod();           | 获取请求方式          |
+
++ 获得请求头信息相关
+  | API | 功能解释 |
+  | ------------------------------------- | ---------------------- |
+  | String getHeader(String headerName); | 根据头名称获取请求头 |
+  | Enumeration<String> getHeaderNames(); | 获取所有的请求头名字 |
+  | String getContentType(); | 获取content-type请求头 |
+
++ 获得请求参数相关
+  | API | 功能解释 |
+  | ------------------------------------------------------- | ------------------------------------ |
+  | String getParameter(String parameterName); | 根据请求参数名获取请求单个参数值 |
+  | String[] getParameterValues(String parameterName); | 根据请求参数名获取请求多个参数值数组 |
+  | Enumeration<String> getParameterNames(); | 获取所有请求参数名 |
+  | Map<String, String[]> getParameterMap(); | 获取所有请求参数的键值对集合 |
+  | BufferedReader getReader() throws IOException; | 获取读取请求体的字符输入流 |
+  | ServletInputStream getInputStream() throws IOException; | 获取读取请求体的字节输入流 |
+  | int getContentLength(); | 获得请求体长度的字节数 |
+
++ 其他API
+  | API | 功能解释 |
+  | -------------------------------------------- | --------------------------- |
+  | String getServletPath(); | 获取请求的Servlet的映射路径 |
+  | ServletContext getServletContext(); | 获取ServletContext对象 |
+  | Cookie[] getCookies(); | 获取请求中的所有cookie |
+  | HttpSession getSession(); | 获取Session对象 |
+  | void setCharacterEncoding(String encoding) ; | 设置请求体字符集 |
+
+示例代码：[Servlet3.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet3.java)
