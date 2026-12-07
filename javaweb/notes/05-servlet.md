@@ -329,3 +329,7 @@
   | void setCharacterEncoding(String encoding) ; | 设置请求体字符集 |
 
 示例代码：[Servlet3.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet3.java)
+
+示例代码：[Servlet4.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet4.java)
+
+示例代码：[index.html](../phase05-servletConfig-servletContext/src/main/webapp/index.html)
