@@ -333,3 +333,68 @@
 示例代码：[Servlet4.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet4.java)
 
 示例代码：[index.html](../phase05-servletConfig-servletContext/src/main/webapp/index.html)
+
+# 八 HttpServletResponse
+
+## 8.1 HttpServletResponse简介
+
+> HttpServletResponse是什么
+
++ HttpServletResponse是一个接口,其父接口是ServletResponse
++ HttpServletResponse是Tomcat预先创建的,在Tomcat调用service方法时传入
++ HttpServletResponse代表对客户端的响应,该对象会被转换成响应的报文发送给客户端,通过该对象我们可以设置响应信息
+
+![1681699577344](images/1681699577344.png)
+
+## 8.2 HttpServletResponse的常见API
+
+> HttpServletRequest怎么用
+
++ 设置响应行相关
+
+| API                        | 功能解释    |
+|----------------------------|---------|
+| void setStatus(int  code); | 设置响应状态码 |
+
++ 设置响应头相关
+
+| API                                                    | 功能解释                              |
+|--------------------------------------------------------|-----------------------------------|
+| void setHeader(String headerName, String headerValue); | 设置/修改响应头键值对                       |
+| void setContentType(String contentType);               | 设置content-type响应头及响应字符集(设置MIME类型) |
+
++ 设置响应体相关
+
+| API                                                       | 功能解释                                |
+|-----------------------------------------------------------|-------------------------------------|
+| PrintWriter getWriter() throws IOException;               | 获得向响应体放入信息的字符输出流                    |
+| ServletOutputStream getOutputStream() throws IOException; | 获得向响应体放入信息的字节输出流                    |
+| void setContentLength(int length);                        | 设置响应体的字节长度,其实就是在设置content-length响应头 |
+
++ 其他API
+
+| API                                                          | 功能解释                       |
+|--------------------------------------------------------------|----------------------------|
+| void sendError(int code, String message) throws IOException; | 向客户端响应错误信息的方法,需要指定响应码和响应信息 |
+| void addCookie(Cookie cookie);                               | 向响应体中增加cookie              |
+| void setCharacterEncoding(String encoding);                  | 设置响应体字符集                   |
+
+> MIME类型
+
++ MIME类型,可以理解为文档类型,用户表示传递的数据是属于什么类型的文档
++ 浏览器可以根据MIME类型决定该用什么样的方式解析接收到的响应体数据
++ 可以这样理解: 前后端交互数据时,告诉对方发给对方的是 html/css/js/图片/声音/视频/... ...
++ tomcat/conf/web.xml中配置了常见文件的拓展名和MIMIE类型的对应关系
++ 常见的MIME类型举例如下
+
+| 文件拓展名                       | MIME类型                 |
+|-----------------------------|------------------------|
+| .html                       | text/html              |
+| .css                        | text/css               |
+| .js                         | application/javascript |
+| .png /.jpeg/.jpg/... ...    | image/jpeg             |
+| .mp3/.mpe/.mpeg/ ... ...    | audio/mpeg             |
+| .mp4                        | video/mp4              |
+| .m1v/.m1v/.m2v/.mpe/... ... | video/mpeg             |
+
+示例代码：[Servlet5.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet5.java)
