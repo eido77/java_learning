@@ -419,5 +419,17 @@
 ![1682321228643](images/1682321228643.png)
 
 示例代码：
+
 - [ServletA.java](../phase05-forward-redirect/src/main/java/com/example/servlet/ServletA.java)
 - [ServletB.java](../phase05-forward-redirect/src/main/java/com/example/servlet/ServletB.java)
+
+## 9.3 响应重定向
+
+> 响应重定向运行逻辑图
+
+![1682322460011](images/1682322460011.png)
+
+示例代码：
+
+- [Servlet1.java](../phase05-forward-redirect/src/main/java/com/example/servlet/Servlet1.java)
+- [Servlet2.java](../phase05-forward-redirect/src/main/java/com/example/servlet/Servlet2.java)
