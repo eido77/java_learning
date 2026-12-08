@@ -398,3 +398,26 @@
 | .m1v/.m1v/.m2v/.mpe/... ... | video/mpeg             |
 
 示例代码：[Servlet5.java](../phase05-servletConfig-servletContext/src/main/java/com/example/servlet/Servlet5.java)
+
+# 九 请求转发和响应重定向
+
+## 9.1 概述
+
+> 什么是请求转发和响应重定向
+
++ 请求转发和响应重定向是web应用中间接访问项目资源的两种手段,也是Servlet控制页面跳转的两种手段
+
++ 请求转发通过HttpServletRequest实现,响应重定向通过HttpServletResponse实现
+
++ 请求转发生活举例: 张三找李四借钱,李四没有,李四找王五,让王五借给张三
++ 响应重定向生活举例:张三找李四借钱,李四没有,李四让张三去找王五,张三自己再去找王五借钱
+
+## 9.2 请求转发
+
+> 请求转发运行逻辑图
+
+![1682321228643](images/1682321228643.png)
+
+示例代码：
+- [ServletA.java](../phase05-forward-redirect/src/main/java/com/example/servlet/ServletA.java)
+- [ServletB.java](../phase05-forward-redirect/src/main/java/com/example/servlet/ServletB.java)
