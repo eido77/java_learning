@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--
+      当前页面中，所有不加任何修饰的相对路径前，会自动补充href中的内容
+
+      <base href> 把它的值作为整个页面所有相对地址的"起点"（基准地址），
+      相对路径不再从当前页面所在目录出发，而是从 base 指定的地址出发去拼接。
+      "不加修饰"指的是：不以 / 开头，也不带 http:// 等协议的写法，例如 static/img/logo.png。
+
+      ./ 和 ../ 仍然是相对路径，仍然以 base 为起点：
+        ./static/img/logo.png   →  /phase05_path/static/img/logo.png
+        ../static/img/logo.png  →  /static/img/logo.png（从 /phase05_path/ 往上一层，到了站点根）
+
+      规范要点：
+        1. 以 / 结尾，表示"目录"，否则最后一段会被当作文件名丢掉。
+        2. 一个文档只写一个 base，放在 head 里靠前的位置，要在所有带 URL 的元素（link、script 等）之前。
+    -->
+    <base href="/phase05_path/">
+  </head>
+  <body>
+    <!-- 引入logo.png图片 -->
+    <!--
+      1.相对路径
+        以当前资源的所在路径为出发点去找目标资源
+        语法：不以 / 开头
+             ./  表示当前资源所在的目录
+             ../ 表示当前资源所在目录的上一层目录
+        缺点：目标资源路径受到当前资源路径的影响，不同的位置，相对路径写法不同
+
+      2.绝对路径
+        始终以固定的路径作为出发点去找目标资源，和当前资源的所在路径没有关系
+        语法：以 / 开头
+            不同的项目中，固定的路径出发点可能不一致 http://localhost:8080/
+        优点：目标资源路径的写法不会受到当前资源路径的影响，不同的位置，绝对路径写法一致
+        缺点：绝对路径要补充项目的上下文，项目上下文是可以改变的
+
+        通过head>base>href属性，定义相对路径的公共前缀，通过公共前缀把一个相对路径转换为绝对路径（不完美）
+        <base href="/phase05_path/">
+     -->
+    <!--
+      起点（有 base 取 base 的值，没有则取当前资源所在路径）+ src 的值 = 目标资源 url
+      http://localhost:8080/phase05_path/ + static/img/logo.png = http://localhost:8080/phase05_path/static/img/logo.png
+     -->
+    <!-- 相对路径 -->
+    <img src="static/img/logo.png"/>
+
+    <!-- 绝对路径 -->
+    <img src="/phase05_path/static/img/logo.png"/>
+  </body>
+</html>

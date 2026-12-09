@@ -606,3 +606,44 @@
 <img src="images/1682389263627.png" alt="1682389263627"  />
 
 <img src="images/1682389317234.png" alt="1682389317234" style="zoom: 67%;" />
+
+## 10.2  路径问题
+
+> 相对路径和绝对路径
+
++ 相对路径
+    + 相对路径的规则是: 以当前资源所在的路径为出发点去寻找目标资源
+    + 相对路径不以 / 开头
+    + 在file协议下,使用的是磁盘路径
+    + 在http协议下,使用的是url路径
+    + 相对路径中可以使用 ./表示当前资源所在路径,可以省略不写
+    + 相对路径中可以使用../表示当前资源所在路径的上一层路径,需要时要手动添加
+
++ 绝对路径
+    + 绝对路径的规则是: 使用以一个固定的路径做出出发点去寻找目标资源,和当前资源所在的路径没有关系
+    + 绝对路径要以/ 开头
+    + 绝对路径的写法中,不以当前资源的所在路径为出发点,所以不会出现 ./ 和../
+    + 不同的项目和不同的协议下,绝对路径的基础位置可能不同,要通过测试确定
+    + 绝对路径的好处就是:无论当前资源位置在哪,寻找目标资源路径的写法都一致
++ 应用场景
+    1. 前端代码中,href src action 等属性
+    2. 请求转发和重定向中的路径
+
+### 10.2.1 前端路径问题
+
+#### 10.2.1.1  相对路径情况分析
+
+> 相对路径情况1:webapp/index.html中引入webapp/static/img/logo.png
+
++ 访问index.html的url为   :  http://localhost:8080/phase05_path/index.html
++ 当前资源为                      :  index.html
++ 当前资源的所在路径为  : http://localhost:8080/phase05_path/
++ 要获取的目标资源url为 :  http://localhost:8080/phase05_path/static/img/logo.png
++ index.html中定义的了    : `<img src="static/img/logo.png"/>`
++ 寻找方式就是在当前资源所在路径(http://localhost:8080/phase05_path/)后拼接src属性值(static/img/logo.png),正好是目标资源正常获取的url(http://localhost:8080/phase05_path/static/img/logo.png)
+
+示例代码：
+
+[index.html](../phase05-path/src/main/webapp/index.html)
+
+[logo.png](../phase05-path/src/main/webapp/static/img/logo.png)
