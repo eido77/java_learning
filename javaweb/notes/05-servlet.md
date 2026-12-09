@@ -647,3 +647,16 @@
 [index.html](../phase05-path/src/main/webapp/index.html)
 
 [logo.png](../phase05-path/src/main/webapp/static/img/logo.png)
+
+> 相对路径情况2:webapp/a/b/c/test.html中引入webapp/static/img/logo.png
+
++ 访问test.html的url为      :  http://localhost:8080/phase05_path/a/b/c/test.html
++ 当前资源为                      :  test.html
++ 当前资源的所在路径为  : http://localhost:8080/phase05_path/a/b/c/
++ 要获取的目标资源url为 :  http://localhost:8080/phase05_path/static/img/logo.png
++ test.html中定义的了       : `<img src="../../../static/img/logo.png"/>`
++ 寻找方式就是在当前资源所在路径(http://localhost:8080/phase05_path/a/b/c/)后拼接src属性值(../../../static/img/logo.png),其中 ../可以抵消一层路径,正好是目标资源正常获取的url(http://localhost:8080/phase05_path/static/img/logo.png)
+
+示例代码：
+
+- [test.html](../phase05-path/src/main/webapp/a/b/c/test.html)
