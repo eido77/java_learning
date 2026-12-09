@@ -660,3 +660,20 @@
 示例代码：
 
 - [test.html](../phase05-path/src/main/webapp/a/b/c/test.html)
+
+> 相对路径情况3:webapp/WEB-INF/views/view1.html中引入webapp/static/img/logo.png
+
++ view1.html在WEB-INF下,需要通过Servlet请求转发获得(本项目中是View1Servlet,映射为/view1Servlet)
+
++ 访问view1Servlet的url为  :  http://localhost:8080/phase05_path/view1Servlet
++ 当前资源为                      :  view1Servlet(浏览器请求的是它,不是view1.html)
++ 当前资源的所在路径为  : http://localhost:8080/phase05_path/
++ 要获取的目标资源url为 :  http://localhost:8080/phase05_path/static/img/logo.png
++ view1.html中定义的了    : `<img src="static/img/logo.png"/>`
++ 寻找方式就是在当前资源所在路径(http://localhost:8080/phase05_path/)后拼接src属性值(static/img/logo.png),正好是目标资源正常获取的url(http://localhost:8080/phase05_path/static/img/logo.png)
+
+示例代码：
+
+- [view1.html](../phase05-path/src/main/webapp/WEB-INF/views/view1.html)
+
+- [View1Servlet.java](../phase05-path/src/main/java/com/example/servlet/View1Servlet.java)
