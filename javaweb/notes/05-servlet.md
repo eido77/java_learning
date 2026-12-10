@@ -677,3 +677,28 @@
 - [view1.html](../phase05-path/src/main/webapp/WEB-INF/views/view1.html)
 
 - [View1Servlet.java](../phase05-path/src/main/java/com/example/servlet/View1Servlet.java)
+
+#### 10.2.1.2 绝对路径情况分析
+
+> 绝对路径情况1:webapp/index.html中引入webapp/static/img/logo.png
+
++ 访问index.html的url为   :  http://localhost:8080/phase05_path/index.html
++ 绝对路径的基准路径为  :  http://localhost:8080
++ 要获取的目标资源url为 :  http://localhost:8080/phase05_path/static/img/logo.png
++ index.html中定义的了    : `<img src="/phase05_path/static/img/logo.png"/>`
++ 寻找方式就是在基准路径(http://localhost:8080)后面拼接src属性值(/phase05_path/static/img/logo.png),得到的正是目标资源访问的正确路径
+
+> 绝对路径情况2:webapp/a/b/c/test.html中引入webapp/static/img/logo.png
+
++ 访问test.html的url为   :  http://localhost:8080/phase05_path/a/b/c/test.html
++ 绝对路径的基准路径为  :  http://localhost:8080
++ 要获取的目标资源url为 :  http://localhost:8080/phase05_path/static/img/logo.png
++ test.html中定义的了    : `<img src="/phase05_path/static/img/logo.png"/>`
++ 寻找方式就是在基准路径(http://localhost:8080)后面拼接src属性值(/phase05_path/static/img/logo.png),得到的正是目标资源访问的正确路径
+
+#### 10.2.1.3 base标签的使用
+
+> base标签定义页面相对路径公共前缀
+
++ base 标签定义在head标签中,用于定义相对路径的公共前缀
++ base 标签定义的公共前缀只在相对路径上有效,绝对路径中无效
