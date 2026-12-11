@@ -714,3 +714,12 @@
 > 解决方案
 
 + 将项目的上下文路径进行缺省设置,设置为 /,所有的绝对路径中就不必填写项目的上下文了,直接就是/开头即可
+
+### 10.2.2 重定向中的路径问题
+
+### 10.2.3 请求转发中的路径问题
+
+示例代码：
+
+- [ServletA.java](../phase05-path/src/main/java/com/example/servlet/ServletA.java)
+- [ServletB.java](../phase05-path/src/main/java/com/example/servlet/ServletB.java)
