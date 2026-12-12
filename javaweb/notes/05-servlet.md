@@ -762,3 +762,68 @@
 前后端分离的MVC
 
 ![1683363039636](images/1683363039636-1690349401673.png)
+
+# 十二 案例开发-日程管理-第二期
+
+## 12.1 项目搭建
+
+### 12.1.1 数据库准备
+
++ 创建schedule_system数据库并执行如下语句
+
+``` sql
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- ----------------------------
+-- 创建日程表
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_schedule`;
+CREATE TABLE `sys_schedule`  (
+  `sid` int NOT NULL AUTO_INCREMENT,
+  `uid` int NULL DEFAULT NULL,
+  `title` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL,
+  `completed` int(1) NULL DEFAULT NULL,
+  PRIMARY KEY (`sid`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- 插入日程数据
+-- ----------------------------
+
+-- ----------------------------
+-- 创建用户表
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_user`;
+CREATE TABLE `sys_user`  (
+  `uid` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL,
+  `user_pwd` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL,
+  PRIMARY KEY (`uid`) USING BTREE,
+  UNIQUE INDEX `username`(`username`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- 插入用户数据
+-- ----------------------------
+INSERT INTO `sys_user` VALUES (1, 'zhangsan', 'e10adc3949ba59abbe56e057f20f883e');
+INSERT INTO `sys_user` VALUES (2, 'lisi', 'e10adc3949ba59abbe56e057f20f883e');
+
+SET FOREIGN_KEY_CHECKS = 1;
+```
+
++ 获得如下表格
+
+![1690362496438](images/1690362496438.png)
+
+![1690362518448](images/1690362518448.png)
+
+### 12.1.2 项目结构
+
+![1690362672386](images/1690362672386.png)
+
+![1690362709902](images/1690362709902.png)
+
+### 12.1.3 导入依赖
+
+![1690362787035](images/1690362787035.png)
