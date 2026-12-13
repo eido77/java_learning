@@ -827,3 +827,35 @@ SET FOREIGN_KEY_CHECKS = 1;
 ### 12.1.3 导入依赖
 
 ![1690362787035](images/1690362787035.png)
+
+### 12.1.4 pojo包处理
+
+> 使用lombok处理getter setter equals hashcode 构造器
+
+示例代码：
+[SysUser.java](../schedule-system/src/main/java/com/atguigu/schedule/pojo/SysUser.java)
+[SysSchedule.java](../schedule-system/src/main/java/com/atguigu/schedule/pojo/SysSchedule.java)
+
+### 12.1.5 dao包处理
+
+导入JDBCUtil连接池工具类并准备jdbc.properties配置文件
+
+示例代码：
+[JdbcUtil.java](../schedule-system/src/main/java/com/atguigu/schedule/util/JdbcUtil.java)
+[jdbc.properties](../schedule-system/src/main/resources/jdbc.properties)
+
++ 创建BaseDao对象并复制如下代码
+
+示例代码：[BaseDao.java](../schedule-system/src/main/java/com/atguigu/schedule/dao/BaseDao.java)
+
++ dao层所有接口
+
+示例代码：
+[SysUserDao.java](../schedule-system/src/main/java/com/atguigu/schedule/dao/SysUserDao.java)
+[SysScheduleDao.java](../schedule-system/src/main/java/com/atguigu/schedule/dao/SysScheduleDao.java)
+
++ dao层所有实现类
+
+示例代码：
+[SysUserDaoImpl.java](../schedule-system/src/main/java/com/atguigu/schedule/dao/impl/SysUserDaoImpl.java)
+[SysScheduleDaoImpl.java](../schedule-system/src/main/java/com/atguigu/schedule/dao/impl/SysScheduleDaoImpl.java)
