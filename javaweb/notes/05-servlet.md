@@ -892,3 +892,9 @@ SET FOREIGN_KEY_CHECKS = 1;
 + 导入MD5Util工具类
 
 示例代码：[Md5Util.java](../schedule-system/src/main/java/com/atguigu/schedule/util/Md5Util.java)
+
+### 12.1.9 页面文件的导入
+
++ 复制资源下的日程管理中的HTML到项目的web目录下即可
+
+![1690363965192](images/1690363965192.png)
