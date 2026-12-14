@@ -886,3 +886,9 @@ SET FOREIGN_KEY_CHECKS = 1;
 示例代码：
 [SysUserController.java](../schedule-system/src/main/java/com/atguigu/schedule/controller/SysUserController.java)
 [SysScheduleController.java](../schedule-system/src/main/java/com/atguigu/schedule/controller/SysScheduleController.java)
+
+### 12.1.8 加密工具类的使用
+
++ 导入MD5Util工具类
+
+示例代码：[Md5Util.java](../schedule-system/src/main/java/com/atguigu/schedule/util/Md5Util.java)
