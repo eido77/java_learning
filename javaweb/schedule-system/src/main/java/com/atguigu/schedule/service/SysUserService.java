@@ -12,4 +12,11 @@ public interface SysUserService {
      * @return 注册成功返回1，失败返回0
      */
     int regist(SysUser sysUser);
+
+    /**
+     * 根据用户名获得完整用户信息的方法
+     * @param username 要查询的用户名
+     * @return 找到了返回SysUser对象，没找到返回null
+     */
+    SysUser findByUsername(String username);
 }
