@@ -28,3 +28,89 @@
 
 + 张三第一次去某个银行办业务,银行会为张三开户(Session),并向张三发放一张银行卡(cookie)
 + 张三后面每次去银行,就可以携带之间的银行卡(cookie),银行根据银行卡找到之前张三的账户(session)
+
+## 1.2 Cookie
+
+### 1.2.1 Cookie概述
+
+> cookie是一种客户端会话技术,cookie由服务端产生,它是服务器存放在浏览器的一小份数据,浏览器以后每次访问该服务器的时候都会将这小份数据携带到服务器去。
+
++ 服务端创建cookie,将cookie放入响应对象中,Tomcat容器将cookie转化为set-cookie响应头,响应给客户端
++ 客户端在收到cookie的响应头时,在下次请求该服务的资源时,会以cookie请求头的形式携带之前收到的Cookie
++ cookie是一种键值对格式的数据,从tomcat8.5开始可以保存中文,但是不推荐
++ 由于cookie是存储于客户端的数据,比较容易暴露,一般不存储一些敏感或者影响安全的数据
+
+> 原理图
+
+![1682411089082](images/1682411089082.png)
+
+> 应用场景举例
+
+1. 记录用户名
+
+   当我们在用户名的输入框中输入完用户名后,浏览器记录用户名,下一次再访问登录页面时,用户名自动填充到用户名的输入框.
+
+2. 保存电影播放进度
+
+   在网页上播放电影的时候,如果中途退出浏览器了,下载再打开浏览器播放同一部电影的时候,会自动跳转到上次退出时候的进度,因为在播放的时候会将播放进度保存到cookie中
+
+### 1.2.2 Cookie的使用
+
+> servletA向响应中增加Cookie
+
+- 示例代码：[ServletA.java](../phase06-cookie-session/src/main/java/com/example/servlet/ServletA.java)
+
+<img src="images/1682411522695.png" alt="1682411522695" style="zoom:80%;" />
+
+> servletB从请求中读取Cookie
+
+- 示例代码：[ServletB.java](../phase06-cookie-session/src/main/java/com/example/servlet/ServletB.java)
+
+<img src="images/1682411757748.png" alt="1682411757748" style="zoom:67%;" />
+
+### 1.2.2  Cookie的时效性
+
+> 默认情况下Cookie的有效期是一次会话范围内，我们可以通过cookie的setMaxAge()方法让Cookie持久化保存到浏览器上
+
+- 会话级Cookie
+    - 服务器端并没有明确指定Cookie的存在时间
+    - 在浏览器端，Cookie数据存在于内存中
+    - 只要浏览器还开着，Cookie数据就一直都在
+    - 浏览器关闭，内存中的Cookie数据就会被释放
+- 持久化Cookie
+    - 服务器端明确设置了Cookie的存在时间
+    - 在浏览器端，Cookie数据会被保存到硬盘上
+    - Cookie在硬盘上存在的时间根据服务器端限定的时间来管控，不受浏览器关闭的影响
+    - 持久化Cookie到达了预设的时间会被释放
+
+> cookie.setMaxAge(int expiry)参数单位是秒，表示cookie的持久化时间，如果设置参数为0，表示将浏览器中保存的该cookie删除
+
++ servletA设置一个Cookie为持久化cookie
+
+- 示例代码：[ServletA.java](../phase06-cookie-session/src/main/java/com/example/servlet/ServletA.java)
+
+<img src="images/1682470547651.png" alt="1682470547651" style="zoom: 67%;" />
+
++ servletB接收Cookie,浏览器中间发生一次重启再请求servletB测试
+
+- 示例代码：[ServletB.java](../phase06-cookie-session/src/main/java/com/example/servlet/ServletB.java)
+
+<img src="images/1682470652577.png" alt="1682470652577" style="zoom: 70%;" />
+
+### 1.2.3 Cookie的提交路径
+
+> 访问互联网资源时不能每次都需要把所有Cookie带上。访问不同的资源时,可以携带不同的cookie,我们可以通过cookie的setPath(String path) 对cookie的路径进行设置
+
++ 从ServletA中获取cookie
+
+- 示例代码：[ServletA.java](../phase06-cookie-session/src/main/java/com/example/servlet/ServletA.java)
+
+<img src="images/1682471183183.png" alt="1682471183183" style="zoom:80%;" />
+
++ 向ServletB请求时携带携带了 c1
+
+<img src="images/1682471232199.png" alt="1682471232199" style="zoom:95%;" />
+
++ 向其他资源请求时就不携带c1了
+
+<img src="images/1682471342313.png" alt="1682471342313" style="zoom:80%;" />
