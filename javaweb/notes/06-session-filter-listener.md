@@ -114,3 +114,79 @@
 + 向其他资源请求时就不携带c1了
 
 <img src="images/1682471342313.png" alt="1682471342313" style="zoom:80%;" />
+
+## 1.3 Session
+
+### 1.3.1 HttpSession概述
+
+> HttpSession是一种保留更多信息在服务端的一种技术,服务器会为每一个客户端开辟一块内存空间,即session对象. 客户端在发送请求时,都可以使用自己的session. 这样服务端就可以通过session来记录某个客户端的状态了
+
++ 服务端在为客户端创建session时,会同时将session对象的id,即JSESSIONID以cookie的形式放入响应对象
++ 后端创建完session后,客户端会收到一个特殊的cookie,叫做JSESSIONID
++ 客户端下一次请求时携带JSESSIONID,后端收到后,根据JSESSIONID找到对应的session对象
++ 通过该机制,服务端通过session就可以存储一些专门针对某个客户端的信息了
++ session也是域对象(后续详细讲解)
+
+> 原理图如下
+
+![1682413051408](images/1682413051408.png)
+
+> 应用场景
+
+1. 记录用户的登录状态
+
+   用户登录后,将用户的账号等敏感信息存入session
+
+2. 记录用户操作的历史
+
+   例如记录用户的访问痕迹,用户的购物车信息等临时性的信息
+
+### 1.3.2 HttpSession的使用
+
+> 用户提交form表单到ServletA,携带用户名,ServletA获取session 将用户名存到Session,用户再请求其他任意Servlet,获取之间存储的用户
+
++ 定义表单页,提交用户名,提交后
+
++ 定义ServletA,将用户名存入session
+
+- 示例代码：[Servlet1.java](../phase06-cookie-session/src/main/java/com/example/servlet/Servlet1.java)
+
++ 响应中收到了一个JSESSIONID的cookie
+
+<img src="images/1682476311432.png" alt="1682476311432" style="zoom:80%;" />
+
++ 定义其他Servlet,从session中读取用户名
+
+- 示例代码：[Servlet2.java](../phase06-cookie-session/src/main/java/com/example/servlet/Servlet2.java)
+
++ 请求中携带了一个JSESSIONID的cookie
+
+<img src="images/1682476350602.png" alt="1682476350602" style="zoom:80%;" />
+
+> getSession方法的处理逻辑
+
+<img src="images/1682477914654.png" alt="1682477914654" style="zoom: 80%;" />
+
+### 1.3.3 HttpSession时效性
+
+> 为什么要设置session的时效
+
++ 用户量很大之后，Session对象相应的也要创建很多。如果一味创建不释放，那么服务器端的内存迟早要被耗尽。
++ 客户端关闭行为无法被服务端直接侦测,或者客户端较长时间不操作也经常出现,类似这些的情况,就需要对session的时限进行设置了
+
+> 默认的session最大闲置时间(两次使用同一个session中的间隔时间) 在tomcat/conf/web.xml配置为30分钟
+
+![1682478412527](images/1682478412527.png)
+
+> 我们可以自己在当前项目的web.xml对最大闲置时间进行重新设定
+
+![1682478633650](images/1682478633650.png)
+
+> 也可以通过HttpSession的API 对最大闲置时间进行设定
+
+> 也可以直接让session失效
+
+``` java
+// 直接让session失效
+session.invalidate();
+```
