@@ -190,3 +190,62 @@
 // 直接让session失效
 session.invalidate();
 ```
+
+## 1.4 三大域对象
+
+### 1.4.1 域对象概述
+
+> 域对象: 一些用于存储数据和传递数据的对象,传递数据不同的范围,我们称之为不同的域,不同的域对象代表不同的域,共享数据的范围也不同
+
++ web项目中,我们一定要熟练使用的域对象分别是 请求域,会话域,应用域
++ 请求域对象是HttpServletRequest ,传递数据的范围是一次请求之内及请求转发
++ 会话域对象是HttpSession,传递数据的范围是一次会话之内,可以跨多个请求
++ 应用域对象是ServletContext,传递数据的范围是本应用之内,可以跨多个会话
+
+> 生活举例: 热水器摆放位置不同,使用的范围就不同
+
+1. 摆在张三工位下,就只有张三一个人能用
+2. 摆在办公室的公共区,办公室内的所有人都可以用
+3. 摆在楼层的走廊区,该楼层的所有人都可以用
+
+> 三大域对象的数据作用范围图解
+
++ 请求域
+
+<img src="images/1682480592506.png" alt="1682480592506" style="zoom: 60%;" />
+
++ 会话域
+
+<img src="images/1682480716152.png" alt="1682480716152" style="zoom:60%;" />
+
++ 应用域
+
+<img src="images/1682480913847.png" alt="1682480913847" style="zoom:60%;" />
+
++ 所有域在一起
+
+<img src="images/1682488186891.png" alt="1682488186891" style="zoom:60%;" />
+
+### 1.4.2 域对象的使用
+
+> 域对象的API
+
+| API                                         | 功能           |
+|---------------------------------------------|--------------|
+| void setAttribute(String name,String value) | 向域对象中添加/修改数据 |
+| Object getAttribute(String name);           | 从域对象中获取数据    |
+| removeAttribute(String name);               | 移除域对象中的数据    |
+
+> API测试
+
++ ServletA向三大域中放入数据
+
+- 示例代码：[ServletAA.java](../phase06-cookie-session/src/main/java/com/example/servlet/ServletAA.java)
+
++ ServletB从三大于中取出数据
+
+- 示例代码：[ServletBB.java](../phase06-cookie-session/src/main/java/com/example/servlet/ServletBB.java)
+
++ 请求转发时,请求域可以传递数据`请求域内一般放本次请求业务有关的数据,如:查询到的所有的部门信息`
++ 同一个会话内,不用请求转发,会话域可以传递数据`会话域内一般放本次会话的客户端有关的数据,如:当前客户端登录的用户`
++ 同一个APP内,不同的客户端,应用域可以传递数据`应用域内一般放本程序应用有关的数据 如:Spring框架的IOC容器`
