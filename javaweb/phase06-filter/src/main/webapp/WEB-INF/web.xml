@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+  <!-- 配置过滤器 -->
+  <filter>
+    <!-- 给过滤器起的名字，后面的 filter-mapping 靠它找到这个过滤器。 -->
+    <filter-name>loggingFilter</filter-name>
+    <!-- 过滤器类的全限定名（包名 + 类名），容器启动时用它创建过滤器对象，整个应用只创建一个。 -->
+    <filter-class>com.example.filters.LoggingFilter</filter-class>
+  </filter>
+  <!-- 配置过滤器的过滤资源路径规则  路径、servlet-name -->
+  <filter-mapping>
+    <!-- 必须与上面 filter 里的名字一致。 -->
+    <filter-name>loggingFilter</filter-name>
+    <!--
+      url-pattern   根据请求的资源路径，对指定的请求进行过滤
+        /*         过滤全部资源
+        /a/*       过滤以a开头的资源（路径以 /a/ 开头的所有请求（包括子目录），不是文件名以 a 开头。）
+        *.html     过滤以html为后缀的资源
+        /servlet1  对servlet1请求进行过滤
+      servlet-name  根据请求的servlet的别名，对指定的servlet资源进行过滤
+
+      一个filter-mapping中可以同时存在多个url-pattern和servlet-name
+    -->
+    <!--通过映射路径确定过滤资源-->
+    <url-pattern>/*</url-pattern>
+    <!--通过servlet别名确定过滤资源-->
+    <!--    <servlet-name>servlet11</servlet-name>-->
+  </filter-mapping>
+</web-app>

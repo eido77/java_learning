@@ -282,3 +282,71 @@ session.invalidate();
 > 过滤器工作位置图解
 
 ![1682494494396](images/1682494494396.png)
+
+> Filter接口API
+
++ 源码
+
+``` java
+package jakarta.servlet;
+import java.io.IOException;
+
+public interface Filter {
+    default public void init(FilterConfig filterConfig) throws ServletException {
+    }
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+            throws IOException, ServletException;
+    default public void destroy() {
+    }
+}
+```
+
++ API目标
+
+| API                                                                                       | 目标                                     |
+|-------------------------------------------------------------------------------------------|----------------------------------------|
+| default public void init(FilterConfig filterConfig)                                       | 初始化方法,由容器调用并传入初始配置信息filterConfig对象     |
+| public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) | 过滤方法,核心方法,过滤请求,决定是否放行,响应之前的其他处理等都在该方法中 |
+| default public void destroy()                                                             | 销毁方法,容器在回收过滤器对象之前调用的方法                 |
+
+## 2.2 过滤器使用
+
+> 目标:开发一个日志记录过滤器
+
++ 用户请求到达目标资源之前,记录用户的请求资源路径
++ 响应之前记录本次请求目标资源运算的耗时
++ 可以选择将日志记录进入文件,为了方便测试,这里将日志直接在控制台打印
+
+> 定义一个过滤器类,编写功能代码
+
+示例代码：[LoggingFilter.java](../phase06-filter/src/main/java/com/example/filters/LoggingFilter.java)
+
++ 说明
+    + doFilter方法中的请求和响应对象是以父接口的形式声明的,实际传入的实参就是HttpServletRequest和HttpServletResponse子接口级别的,可以安全强转
+    + filterChain.doFilter(request,response); 这行代码的功能是放行请求,如果没有这一行代码,则请求到此为止
+    + filterChain.doFilter(request,response);在放行时需要传入request和response,意味着请求和响应对象要继续传递给后续的资源,这里没有产生新的request和response对象
+
+> 定义Servlet作为目标资源
+
+示例代码：[Servlet1.java](../phase06-filter/src/main/java/com/example/servlet/Servlet1.java)
+
+> 配置过滤器以及过滤器的过滤范围
+
++ web.xml示例代码：[web.xml](../phase06-filter/src/main/webapp/WEB-INF/web.xml)
+
++ 说明
+
+    + filter-mapping标签中定义了过滤器对那些资源进行过滤
+    + 子标签url-pattern通过映射路径确定过滤范围
+        + /servletA 精确匹配,表示对servletA资源的请求进行过滤
+        + *.html 表示对以.action结尾的路径进行过滤
+        + /* 表示对所有资源进行过滤
+        + 一个filter-mapping下可以配置多个url-pattern
+    + 子标签servlet-name通过servlet别名确定对那些servlet进行过滤
+        + 使用该标签确定目标资源的前提是servlet已经起了别名
+        + 一个filter-mapping下可以定义多个servlet-name
+        + 一个filter-mapping下,servlet-name和url-pattern子标签可以同时存在
+
+> 过滤过程图解
+
+![1682496991032](images/1682496991032.png)
