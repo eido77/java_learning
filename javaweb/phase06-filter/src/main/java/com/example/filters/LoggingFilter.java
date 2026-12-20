@@ -33,6 +33,13 @@ import java.util.Date;
  *     servlet1 service invoked
  *     loggingFilter after chain.doFilter invoked
  *     /xxx/servlet1资源在时间的请求耗时：N毫秒
+ *
+ * 【访问 aaa.html 没有日志？】
+ *   原因：浏览器缓存了页面，请求没发给 Tomcat，过滤器不执行（servlet 动态生成，一般不缓存）。
+ *   解决：Cmd+Shift+R（Windows 是 Ctrl+F5）强制刷新；
+ *        或 F12 → Network → 勾选 Disable cache；
+ *        或地址后加参数，如 aaa.html?t=1，浏览器会当作新地址重新请求。
+ *   注意：日志不显示 ?t=1，因为 getRequestURI() 不含 ? 后面的参数。
  */
 public class LoggingFilter implements Filter {
     // 日期格式化工具：把 Date 对象按指定格式变成人能读懂的字符串
