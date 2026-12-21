@@ -398,3 +398,134 @@ public interface Filter {
 > 工作流程图解
 
 ![1682497251883](images/1682497251883.png)
+
+## 2.5 注解方式配置过滤器
+
+> @WebFilter注解的使用
+
++ 源码
+
+``` java
+@Target({ElementType.TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+public @interface WebFilter {
+    String description() default "";
+
+    String displayName() default "";
+
+    WebInitParam[] initParams() default {};
+
+    String filterName() default "";
+
+    String smallIcon() default "";
+
+    String largeIcon() default "";
+
+    String[] servletNames() default {};
+
+    String[] value() default {};
+
+    String[] urlPatterns() default {};
+
+    DispatcherType[] dispatcherTypes() default {DispatcherType.REQUEST};
+
+    boolean asyncSupported() default false;
+}
+```
+
++ 一个比较完整的Filter的XML配置
+
+``` xml
+<!--配置filter,并为filter起别名-->
+<filter>
+    <filter-name>loggingFilter</filter-name>
+    <filter-class>com.atguigu.filters.LoggingFilter</filter-class>
+    <!--配置filter的初始参数-->
+    <init-param>
+        <param-name>dateTimePattern</param-name>
+        <param-value>yyyy-MM-dd HH:mm:ss</param-value>
+    </init-param>
+</filter>
+<!--为别名对应的filter配置要过滤的目标资源-->
+<filter-mapping>
+    <filter-name>loggingFilter</filter-name>
+    <!--通过映射路径确定过滤资源-->
+    <url-pattern>/servletA</url-pattern>
+    <!--通过后缀名确定过滤资源-->
+    <url-pattern>*.html</url-pattern>
+    <!--通过servlet别名确定过滤资源-->
+    <servlet-name>servletBName</servlet-name>
+</filter-mapping>
+```
+
++ 将xml配置转换成注解方式实现
+
+``` java
+@WebFilter(
+        filterName = "loggingFilter",
+        initParams = {@WebInitParam(name="dateTimePattern",value="yyyy-MM-dd HH:mm:ss")},
+        urlPatterns = {"/servletA","*.html"},
+        servletNames = {"servletBName"}
+)
+public class LoggingFilter  implements Filter {
+    private SimpleDateFormat dateFormat ;
+
+    /*init初始化方法,通过filterConfig获取初始化参数
+    * init方法中,可以用于定义一些其他初始化功能代码
+    * */
+    @Override
+    public void init(FilterConfig filterConfig) throws ServletException {
+        // 获取初始参数
+        String dateTimePattern = filterConfig.getInitParameter("dateTimePattern");
+        // 初始化成员变量
+        dateFormat=new SimpleDateFormat(dateTimePattern);
+    }
+    @Override
+    public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
+        // 参数父转子
+        HttpServletRequest request =(HttpServletRequest)  servletRequest;
+        HttpServletResponse  response =(HttpServletResponse)  servletResponse;
+        // 拼接日志文本
+        String requestURI = request.getRequestURI();
+        String time = dateFormat.format(new Date());
+        String beforeLogging =requestURI+"在"+time+"被请求了";
+        // 打印日志
+        System.out.println(beforeLogging);
+        // 获取系统时间
+        long t1 = System.currentTimeMillis();
+        // 放行请求
+        filterChain.doFilter(request,response);
+        // 获取系统时间
+        long t2 = System.currentTimeMillis();
+        String afterLogging =requestURI+"在"+time+"的请求耗时:"+(t2-t1)+"毫秒";
+        // 打印日志
+        System.out.println(afterLogging);
+    }
+}
+```
+
+# 三 监听器
+
+## 3.1 监听器概述
+
+> 监听器：专门用于对域对象对象身上发生的事件或状态改变进行监听和相应处理的对象
+
++ 监听器是GOF设计模式中,观察者模式的典型案例
++ 观察者模式: 当被观察的对象发生某些改变时, 观察者自动采取对应的行动的一种设计模式
+
++ 监听器使用的感受类似JS中的事件,被观察的对象发生某些情况时,自动触发代码的执行
++ 监听器并不监听web项目中的所有组件,仅仅是对三大域对象做相关的事件监听
+
+> 监听器的分类
+
++ web中定义八个监听器接口作为监听器的规范,这八个接口按照不同的标准可以形成不同的分类
+
++ 按监听的对象划分
+    + application域监听器 ServletContextListener ServletContextAttributeListener
+    + session域监听器 HttpSessionListener HttpSessionAttributeListener HttpSessionBindingListener HttpSessionActivationListener
+    + request域监听器 ServletRequestListener ServletRequestAttributeListener
++ 按监听的事件分
+    + 域对象的创建和销毁监听器 ServletContextListener HttpSessionListener ServletRequestListener
+    + 域对象数据增删改事件监听器 ServletContextAttributeListener HttpSessionAttributeListener ServletRequestAttributeListener
+    + 其他监听器 HttpSessionBindingListener HttpSessionActivationListener
