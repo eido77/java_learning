@@ -366,3 +366,35 @@ public interface Filter {
 
 + [LifeCycleFilter.java](../phase06-filter/src/main/java/com/example/filters/LifeCycleFilter.java)
 + [web.xml](../phase06-filter/src/main/webapp/WEB-INF/web.xml)
+
+## 2.4 过滤器链的使用
+
+> 一个web项目中,可以同时定义多个过滤器,多个过滤器对同一个资源进行过滤时,工作位置有先后,整体形成一个工作链,称之为过滤器链
+
++ 过滤器链中的过滤器的顺序由filter-mapping顺序决定
++ 每个过滤器过滤的范围不同,针对同一个资源来说,过滤器链中的过滤器个数可能是不同的
++ 如果某个Filter是使用ServletName进行匹配规则的配置，那么这个Filter执行的优先级要更低
+
+> 图解过滤器链
+
+![1682556566084](images/1682556566084.png)
+
+> 过滤器链功能测试
+
++ 定义三个过滤器,对目标资源Servlet的请求进行过滤
+
++ 三个过滤器代码
+
++ [Filter1.java](../phase06-filter/src/main/java/com/example/filters/Filter1.java)
+
++ [Filter2.java](../phase06-filter/src/main/java/com/example/filters/Filter2.java)
+
++ [Filter3.java](../phase06-filter/src/main/java/com/example/filters/Filter3.java)
+
++ 过滤器配置代码
+
++ [web.xml](../phase06-filter/src/main/webapp/WEB-INF/web.xml)
+
+> 工作流程图解
+
+![1682497251883](images/1682497251883.png)

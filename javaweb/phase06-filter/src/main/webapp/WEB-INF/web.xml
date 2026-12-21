@@ -28,6 +28,45 @@
     </init-param>
   </filter>
 
+  <!-- 配置多个过滤器 -->
+  <!--
+    【@WebFilter("/*") 对应关系】
+      贴注解的这个类                    对应  <filter-class>
+      filterName                      对应  <filter-name>
+      "/*"（即 value 或 urlPatterns）  对应  <url-pattern>
+      servletNames                    对应  <filter-mapping> 里的 <servlet-name>
+      dispatcherTypes                 对应  <dispatcher>
+      initParams 和 @WebInitParam      对应  <init-param>
+    dispatcher 两边默认都是 REQUEST，所以内部的 forward、include 默认不经过过滤器。
+
+    纯注解时，Servlet 规范不保证过滤器之间的顺序。Tomcat 实际上常常按类名的字典顺序执行。
+
+    一次请求中，Filter1 到 Filter3 的打印顺序应为：
+      filter1 before doFilter invoked
+      filter2 before doFilter invoked
+      filter3 before doFilter invoked
+      （执行目标 Servlet 或返回静态资源）
+      filter3 after doFilter invoked
+      filter2 after doFilter invoked
+      filter1 after doFilter invoked
+
+    某个过滤器不调用 chain.doFilter，后面的过滤器和目标资源就不会执行（请求被拦下）。
+  -->
+  <filter>
+    <filter-name>filter1</filter-name>
+    <filter-class>com.example.filters.Filter1</filter-class>
+  </filter>
+
+  <filter>
+    <filter-name>filter2</filter-name>
+    <filter-class>com.example.filters.Filter2</filter-class>
+  </filter>
+
+  <filter>
+    <filter-name>filter3</filter-name>
+    <filter-class>com.example.filters.Filter3</filter-class>
+  </filter>
+
   <!-- 配置过滤器的过滤资源路径规则  路径、servlet-name -->
   <filter-mapping>
     <!-- 必须与上面 filter 里的名字一致。 -->
@@ -50,6 +89,27 @@
 
   <filter-mapping>
     <filter-name>lifeCycleFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <!--
+    顺序看 <filter-mapping> 的书写先后，和 <filter> 声明的先后无关。
+    chain.doFilter 之前的代码按映射顺序执行，之后的代码按相反顺序执行。
+    本文件的顺序：loggingFilter → lifeCycleFilter → filter1 → filter2 → filter3 → 目标资源。
+    容器先排所有按 url-pattern 匹配的映射，再排按 servlet-name 匹配的映射，所以两种写法混用时，不能只看上下位置。
+  -->
+  <filter-mapping>
+    <filter-name>filter1</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <filter-mapping>
+    <filter-name>filter2</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <filter-mapping>
+    <filter-name>filter3</filter-name>
     <url-pattern>/*</url-pattern>
   </filter-mapping>
 </web-app>
