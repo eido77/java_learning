@@ -10,6 +10,24 @@
     <!-- 过滤器类的全限定名（包名 + 类名），容器启动时用它创建过滤器对象，整个应用只创建一个。 -->
     <filter-class>com.example.filters.LoggingFilter</filter-class>
   </filter>
+
+  <filter>
+    <filter-name>lifeCycleFilter</filter-name>
+    <filter-class>com.example.filters.LifeCycleFilter</filter-class>
+    <!--
+      【过程】
+        1. 项目启动时，Tomcat 读取 web.xml，找到这个 filter 下的所有 init-param。
+        2. Tomcat 创建 FilterConfig 对象，把这些名字和值装进去（里面还带着 filter-name 和 ServletContext）。
+        3. 创建好过滤器对象后，Tomcat 调用 init(filterConfig)，把它传进来，再用 getInitParameter 取值。
+      每个 init-param 只属于所在的这个 filter，别的过滤器读不到；需要多个参数就写多个 init-param。
+      注解的写法是 @WebFilter(initParams = @WebInitParam(name = "...", value = "..."))。
+    -->
+    <init-param>
+      <param-name>dateTimePattern</param-name>
+      <param-value>yyyy-MM-dd HH:mm:ss</param-value>
+    </init-param>
+  </filter>
+
   <!-- 配置过滤器的过滤资源路径规则  路径、servlet-name -->
   <filter-mapping>
     <!-- 必须与上面 filter 里的名字一致。 -->
@@ -28,5 +46,10 @@
     <url-pattern>/*</url-pattern>
     <!--通过servlet别名确定过滤资源-->
     <!--    <servlet-name>servlet11</servlet-name>-->
+  </filter-mapping>
+
+  <filter-mapping>
+    <filter-name>lifeCycleFilter</filter-name>
+    <url-pattern>/*</url-pattern>
   </filter-mapping>
 </web-app>

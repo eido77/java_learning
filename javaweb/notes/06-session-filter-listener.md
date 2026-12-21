@@ -350,3 +350,19 @@ public interface Filter {
 > 过滤过程图解
 
 ![1682496991032](images/1682496991032.png)
+
+## 2.3 过滤器生命周期
+
+> 过滤器作为web项目的组件之一,和Servlet的生命周期类似,略有不同,没有servlet的load-on-startup的配置,默认就是系统启动立刻构造
+
+| 阶段    | 对应方法                                                                                                   | 执行时机     | 执行次数 |
+|-------|--------------------------------------------------------------------------------------------------------|----------|------|
+| 创建对象  | 构造器                                                                                                    | web应用启动时 | 1    |
+| 初始化方法 | void init(FilterConfig filterConfig)                                                                   | 构造完毕     | 1    |
+| 过滤请求  | void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) | 每次请求     | 多次   |
+| 销毁    | default void destroy()                                                                                 | web应用关闭时 | 1次   |
+
+> 测试代码
+
++ [LifeCycleFilter.java](../phase06-filter/src/main/java/com/example/filters/LifeCycleFilter.java)
++ [web.xml](../phase06-filter/src/main/webapp/WEB-INF/web.xml)
