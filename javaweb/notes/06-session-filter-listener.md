@@ -739,3 +739,17 @@ public class ServletB extends HttpServlet {
 + 定义触发监听器的代码
 
   [Servlet1.java](../phase06-listener/src/main/java/com/example/servlet/Servlet1.java)
+
+# 四 案例开发-日程管理-第三期
+
+## 4.1 过滤器控制登录校验
+
+> 需求说明:未登录状态下不允许访问showShedule.html和SysScheduleController相关增删改处理,重定向到login.html,登录成功后可以自由访问
+
++ 开发登录过滤器,对指定资源的请求进行过滤
+
+  [LoginFilter.java](../schedule-system/src/main/java/com/atguigu/schedule/filter/LoginFilter.java)
+
++ 修改用户登录请求的login方法,登录成功时,将用户信息存入session
+
+  [SysUserController.java](../schedule-system/src/main/java/com/atguigu/schedule/controller/SysUserController.java)
