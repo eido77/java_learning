@@ -753,3 +753,33 @@ public class ServletB extends HttpServlet {
 + 修改用户登录请求的login方法,登录成功时,将用户信息存入session
 
   [SysUserController.java](../schedule-system/src/main/java/com/atguigu/schedule/controller/SysUserController.java)
+
+# 五 Ajax
+
+## 4.1 什么是ajax
+
++ AJAX = Asynchronous JavaScript and XML（异步的 JavaScript 和 XML）。
+
++ AJAX 不是新的编程语言，而是一种使用现有标准的新方法。
+
++ AJAX 最大的优点是在不重新加载整个页面的情况下，可以与服务器交换数据并更新部分网页内容。
+
++ AJAX 不需要任何浏览器插件，但需要用户允许 JavaScript 在浏览器上执行。
+
++ XMLHttpRequest 只是实现 Ajax 的一种方式。
+
+**ajax工作原理：**
+
+![](images/image_bjXPJoLb6a-1690508517199.png)
+
++ 简单来说,我们之前发的请求通过类似 form表单标签,a标签 这种方式,现在通过 运行js代码动态决定什么时候发送什么样的请求
++ 通过运行JS代码发送的请求浏览器可以不用跳转页面 ,我们可以在JS代码中决定是否要跳转页面
++ 通过运行JS代码发送的请求,接收到返回结果后,我们可以将结果通过dom编程渲染到页面的某些元素上,实现局部更新
+
+## 4.2 如何实现ajax请求
+
++ 原生**javascript方式进行ajax(了解):**
+
+  [HelloServlet.java](../phase06-ajax/src/main/java/com/example/servlet/HelloServlet.java)
+
+  [index.html](../phase06-ajax/src/main/webapp/index.html)

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+      function getMessage() {
+        // 实例化一个XMLHttpRequest
+        const xhr = new XMLHttpRequest();
+
+        // 设置XMLHttpRequest对象的回调函数
+        /*
+         * onreadystatechange 用于指定 readyState 发生变化时执行的回调函数。
+         * 【readyState 一共有 5 个状态，取值范围是 0～4】
+         *   0（UNSENT）：尚未调用 open()，请求未初始化。
+         *   1（OPENED）：已经调用 open()，请求已建立。
+         *   2（HEADERS_RECEIVED）：已经调用 send()，响应头已经接收。
+         *   3（LOADING）：正在接收响应体。
+         *   4（DONE）：请求已经完成，响应数据接收结束。
+         */
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState == 4 && xhr.status == 200) {
+            // 情况1：
+            // 接受响应结果，处理结果
+            /*
+             * responseText 表示服务器返回的响应体文本内容。
+             * 如果服务器返回 JSON 字符串，需要使用 JSON.parse() 将其转换为 JavaScript 对象。
+             */
+            console.log(xhr.responseText);
+
+            // 将信息放到指定的位置
+            const inputEle = document.getElementById("message");
+            inputEle.value = xhr.responseText;
+
+            // 情况2：
+            // window.location.href = xhr.responseText;
+            // window.location.href = "https://www.google.com/";
+          }
+        }
+
+        // 设置发送请求的方式和请求的资源路径
+        /*
+         * 签名：xhr.open(method, url, async, username, password)
+         * 初始化一个 HTTP 请求，设置请求方法、请求地址以及相关请求选项。
+         * 参数：
+         * 1. method：请求方法，例如 GET、POST。
+         * 2. url：请求的资源地址。
+         * 3. async：可选，是否采用异步请求，默认值为 true。
+         * 4. username：可选，身份验证用户名。
+         * 5. password：可选，身份验证密码。
+         *
+         * async 为 true 时表示异步请求，为 false 时表示同步请求。
+         */
+        xhr.open("GET", "/phase06-ajax/hello?username=zhangsan");
+
+        // 发送请求
+        /*
+         * 签名：xhr.send(body)
+         * 发送已经通过 open() 初始化的 HTTP 请求。
+         * body：可选，请求体内容，可以是字符串、FormData、Blob、URLSearchParams 等类型，也可以是 null。
+         */
+        xhr.send();
+      }
+    </script>
+  </head>
+  <body>
+    <button onclick="getMessage()">按钮</button>
+    <input type="text" id="message">
+  </body>
+</html>
