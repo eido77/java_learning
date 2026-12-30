@@ -1,9 +1,12 @@
 package com.atguigu.schedule.controller;
 
+import com.atguigu.schedule.common.Result;
+import com.atguigu.schedule.common.ResultCodeEnum;
 import com.atguigu.schedule.pojo.SysUser;
 import com.atguigu.schedule.service.SysUserService;
 import com.atguigu.schedule.service.impl.SysUserServiceImpl;
 import com.atguigu.schedule.util.Md5Util;
+import com.atguigu.schedule.util.WebUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -71,5 +74,31 @@ public class SysUserController extends BaseController {
             // 4.跳转到首页
             resp.sendRedirect("/showSchedule.html");
         }
+    }
+
+    /**
+     * 注册时，接收要注册的用户名，校验用户名是否被占用的业务接口
+     * @param req
+     * @param resp
+     * @throws ServletException
+     * @throws IOException
+     */
+    protected void checkUsernameUsed(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        // 接收用户名
+        String username = req.getParameter("username");
+
+        // 调用服务层业务处理方法，查询该用户名是否有对应的用户
+        SysUser sysUser = sysUserService.findByUsername(username);
+
+        // 如果有，响应 已占用
+        // 如果没有，响应 可用
+        Result result = Result.ok(null);
+
+        if (null != sysUser) {
+            result = Result.build(null, ResultCodeEnum.USERNAME_USED);
+        }
+        // 将result对象转换为JSON串响应给客户端
+        // ObjectMapper
+        WebUtil.writeJson(resp, result);
     }
 }

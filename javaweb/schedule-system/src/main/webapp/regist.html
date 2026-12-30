@@ -53,6 +53,48 @@
           usernameMsg.innerText = '格式有误';
           return false;
         }
+
+        /*
+         * 问题
+         * 1.响应乱码
+         * 2.响应信息格式不规范，处理方式不规范
+         *   后端响应回来的信息应当有一个统一的格式，前后端共同遵守
+         *   响应一个JSON串
+         *   {
+         *     "code":"100/200/300/400/401",  业务状态码，不等于 HTTP 响应状态码，判断本次业务操作是否成功
+         *     "message":"业务状态码的补充说明",
+         *     "data":{},  本次响应的数据，携带实际业务数据
+         *      ...
+         *   }
+         * 3.校验不通过，无法阻止表单提交  未来使用VUE axios结合promise处理
+         */
+        // 格式正确，通过之后，继续校验用户名是否被占用
+        const xhr = new XMLHttpRequest();
+
+        // 设置回调函数，设置响应回来的信息如何处理
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState == 4 && xhr.status == 200) {
+            // xhr.responseText 用于获取服务器返回的响应体文本
+            const result = JSON.parse(xhr.responseText);
+            if (result.code !== 200) {
+              usernameMsg.innerText = "不可用";
+              // return false 用于结束当前回调函数，并立即返回
+              return false;
+            }
+          }
+        }
+
+        // 设置请求方式和请求的资源路径
+        xhr.open("GET", "/user/checkUsernameUsed?username=" + username);
+
+        // 发送请求
+        /*
+         * 异步 AJAX 请求
+         * xhr.send() 发送请求后，不会等待服务器返回结果，而是继续执行后面的代码。
+         * 等服务器响应完成后，才会执行 onreadystatechange 中的回调函数。
+         */
+        xhr.send();
+
         usernameMsg.innerText = 'OK';
         return true;
       }

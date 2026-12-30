@@ -783,3 +783,33 @@ public class ServletB extends HttpServlet {
   [HelloServlet.java](../phase06-ajax/src/main/java/com/example/servlet/HelloServlet.java)
 
   [index.html](../phase06-ajax/src/main/webapp/index.html)
+
+# 六 案例开发-日程管理-第四期
+
+## 6.1 注册提交前校验用户名是否占用功能
+
+> 客户端代码编写处理
+
++ regist.html页面代码
+
+[regist.html](../schedule-system/src/main/webapp/regist.html)
+
+> 服务端代码处理
+
++ 添加公共的JSON数据响应格式类
+
+  [ResultCodeEnum.java](../schedule-system/src/main/java/com/atguigu/schedule/common/ResultCodeEnum.java)
+
+  [Result.java](../schedule-system/src/main/java/com/atguigu/schedule/common/Result.java)
+
++ 增加Jackson依赖
+
+![1690511433594](images/1690511433594.png)
+
++ 添加WEBUtil工具类
+
+  [WebUtil.java](../schedule-system/src/main/java/com/atguigu/schedule/util/WebUtil.java)
+
++ 用户名校验业务接口代码
+
+  [SysUserController.java](../schedule-system/src/main/java/com/atguigu/schedule/controller/SysUserController.java)
