@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+      // 1、let 不能重复声明
+      /*
+       * var 和 let 的区别：
+       * 1. var 允许在同一作用域内重复声明。
+       * 2. let 不允许在同一作用域内重复声明。
+       * 3. var 和 let 都允许重新赋值。
+       * 4. 重新赋值时直接使用变量名，不需要再次声明。
+       */
+      var i = 10;
+      var i = "";
+      let j = 12;
+      // let j = "zhangsan"; // SyntaxError: Identifier 'j' has already been declared
+
+      // 2、let有块级作用域
+      {
+        var ii = 10;
+        let jj = 12;
+      }
+      // var 并不是完全没有作用域，它具有函数作用域。在函数内部使用 var 声明的变量，不能在函数外部直接访问。
+      console.log(ii); // 10
+      // let 声明的变量具有块级作用域，只能在声明它的代码块及其内部访问
+      // console.log(jj); // ReferenceError: jj is not defined
+
+      // 3、let不会预解析进行变量提升，let存在暂时性死区，声明前不能访问变量
+      /*
+       * var 存在变量提升：
+       * JavaScript 在执行代码前，会处理 var 声明。
+       * 因此，在声明语句之前访问 a，不会报错，而是得到 undefined。
+       *
+       * let 也存在声明提升的相关处理，但不会像 var 一样允许在声明前访问。
+       * 从进入当前作用域到 let 声明执行之前，这段区域称为暂时性死区（TDZ）。
+       * 在暂时性死区内访问 b，会产生 ReferenceError。
+       *
+       * 因此，不能简单理解为 let 完全不会发生变量提升。
+       * 更准确的说法是：let 声明的变量存在暂时性死区，
+       * 在声明初始化之前不能访问。
+       *
+       * undefined 表示变量已经声明，但当前没有获得有效的赋值。
+       * ReferenceError 表示访问了当前作用域中不能正常访问的变量。
+       */
+      console.log(a); // undefined
+      var a = 14;
+
+      // console.log(b); // ReferenceError: Cannot access 'b' before initialization
+      let b = 16;
+
+      // 4、let 定义的全局变量不会作为window的属性
+      /*
+       * 在传统浏览器经典脚本（没有使用 type="module"）中：
+       * 使用 var 在全局作用域声明变量，通常会将变量添加为 window 对象的属性。
+       * 使用 let 在全局作用域声明变量，不会将变量添加为 window 对象的属性。
+       */
+      var c = 1; // c会变成window对象的属性
+      console.log(window.c); // 1
+      let d = 2;
+      console.log(window.d); // undefined
+
+      // 5、let在es6中推荐优先使用
+
+      // 6.const就是不可修改的let  final修饰的变量
+      let e = 3;
+      e = 20;
+      const f = 4;
+      // f = 5; // TypeError: Assignment to constant variable
+      // const 声明变量时必须初始化
+      // const g; // SyntaxError: Missing initializer in const declaration
+
+      const arr = ["a", "b", "c"];
+      // arr = ["d", "e", "f"]; // TypeError: Assignment to constant variable.
+      // push() 修改的是数组内部的内容，并没有让 arr 重新指向另一个数组。
+      arr.push("g");
+      console.log(arr); // (4) ['a', 'b', 'c', 'g']
+
+      // 模版字符串  字符串换行和拼接问题
+      // "" ''  处理字符串不支持多行
+      let str = `<ul>
+                  <li></li>
+                  <li></li>
+                  <li></li>
+                  <li></li>
+                  <li></li>
+                </ul>`;
+      console.log(str);
+    </script>
+  </head>
+  <body>
+
+  </body>
+</html>
