@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+      let arr = [11, 22, 33, 44];
+      console.log(arr[0]);
+      // 使用解构表达式取出数组中的元素
+      /*
+       * 数组解构（Array Destructuring）：
+       * 通过 [] 按照数组元素的顺序，将数组中的值分别赋给对应的变量。
+       * let [a, b, c] = arr; 相当于：
+       * let a = arr[0];
+       * let b = arr[1];
+       * let c = arr[2];
+       */
+      let [a, b, c, d, e = 10] = arr;
+      console.log(a, b, c, d, e);
+
+      let person = {
+        name: "zhangsan",
+        /*
+         * 最后一个属性后面的逗号称为尾随逗号（Trailing Comma）。
+         * JavaScript 允许最后一个属性后面保留逗号，也允许不写。
+         */
+        age: 10,
+      };
+
+      // 使用解构表达式获取对象的属性值
+      /*
+       * 数组解构使用 []，按照元素的位置和顺序提取值。
+       * 对象解构使用 {}，按照属性名称提取值。
+       *
+       * 对象解构中的变量名默认需要与对象属性名对应。
+       * 如果想使用不同的变量名，可以使用重命名语法：
+       * let { name: userName } = person;
+       * 此时 userName 获取的是 person.name 的值。
+       */
+      let {name, age} = person;
+      console.log(name, age);
+
+      let {aa: xx, bb: yy} = {aa: 1, bb: 2};
+      console.log(xx); // 1
+      console.log(yy); // 2
+
+      // 解构表达式应用在方法的参数列表
+      // function showArr(arr) {
+      //   console.log(arr[0], arr[1], arr[2]);
+      // }
+      function showArr([a, b, c]) {
+        // 控制台显示的行号通常对应实际执行输出操作的代码位置，而不是调用函数的位置
+        console.log(a, b, c); // 11 22 33
+      }
+
+      showArr(arr);
+    </script>
+  </head>
+  <body>
+
+  </body>
+</html>
