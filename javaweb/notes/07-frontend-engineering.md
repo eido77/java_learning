@@ -80,3 +80,15 @@
 + ES6 解构赋值让变量的初始化更加简单和便捷。通过解构赋值，我们可以访问到对象中的属性，并将其赋值给对应的变量，从而提高代码的可读性和可维护性。
 
 示例代码：[02-destructuring.html](../phase07-es6/src/main/resources/02-destructuring.html)
+
+### 2.4 es6的箭头函数
+
+> ES6 允许使用“箭头” 义函数。语法类似Java中的Lambda表达式
+
+#### 2.4.1 声明和特点
+
+示例代码：[03-arrow-functions.html](../phase07-es6/src/main/resources/03-arrow-functions.html)
+
+#### 2.4.2 实践和应用场景
+
+示例代码：[04-arrow-function-practice.html](../phase07-es6/src/main/resources/04-arrow-function-practice.html)

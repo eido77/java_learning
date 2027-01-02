@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      #xdd {
+        display: inline-block;
+        width: 200px;
+        height: 200px;
+        background-color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="xdd">
+    </div>
+
+    <script>
+      const xdd = document.getElementById("xdd");
+      xdd.onclick = function () {
+        // 这里的 this 指向当前触发 onclick 事件的 DOM 元素。
+        console.log(this);
+        /*
+         * 签名：setTimeout(handler, timeout, ...arguments)
+         * handler：要延迟执行的函数。
+         * timeout：延迟时间，单位是毫秒（ms）。
+         * ...arguments：可选参数，会传递给 handler 函数。
+         */
+        window.setTimeout(() => {
+          console.log(this);
+          this.style.backgroundColor = "yellow";
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+      // 普通的函数声明
+      let fun1 = function () {
+      }
+      // 箭头函数声明  Lambda 表达式
+      /*
+       * 箭头函数没有自己的 this，而是继承外层作用域的 this。
+       * 箭头函数不能作为构造函数，不能使用 new 调用。
+       */
+      let fun2 = () => {
+      }
+
+      // 参数列表中有且仅有一个参数，()可以省略不写
+      let fun3 = (x) => {
+        return x + 1
+      }
+      let fun4 = x => {
+        return x + 1
+      }
+      // 如果方法体中只有一行代码，{}可以省略不写
+      // 如果使用 return，必须使用 {} 包裹函数体
+      // let fun5 = x => {return x + 1}
+      let fun5 = x => console.log(x);
+
+      // 方法体中，有且只有一行代码，这行代码是return返回结果的代码，那么{}和return都可以省略不写
+      let fun6 = x => x + 1;
+
+      /*
+       * 箭头函数没有自己的this
+       * 箭头函数中的this是外层上下文环境中的this
+       */
+      let person = {
+        name: "张三",
+        showName:function() {
+          console.log(this.name); // 张三
+        },
+        viewName:() => {
+          /*
+           * 这里的 this.name 通常访问的是 window.name。
+           * 如果放在 ES Module 中，顶层 this 则是 undefined。
+           */
+          console.log(this.name);
+        }
+      }
+
+      person.showName();
+      person.viewName();
+    </script>
+  </head>
+  <body>
+
+  </body>
+</html>
